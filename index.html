@@ -514,6 +514,8 @@ main>section:not(.hero){background-repeat:no-repeat;background-size:cover;backgr
   #skills .action-item:nth-child(6) h3 span { display: block; }
   #event .event-facts dd { font-size: 14px; letter-spacing: -.025em; }
   #event .event-facts .address-floor { display: block; white-space: nowrap; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .68s ease, transform .68s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 390px) {
   #departure.departure-page { min-height: 650px; }
@@ -526,10 +528,7 @@ main>section:not(.hero){background-repeat:no-repeat;background-size:cover;backgr
 @media (prefers-reduced-motion: reduce) {
   #departure .departure-copy { animation: none !important; transition: none !important; }
 }
-</style>@media (max-width: 600px) {
-  #event .event-facts dd { font-size: 14px; letter-spacing: -.025em; }
-  #event .event-facts .address-floor { display: block; white-space: nowrap; }
-}</head>
+</style></head>
 <body>
 <header class="topbar"><nav class="nav" aria-label="主要導覽"><a class="brand" href="#top"><span class="brand-mark">23</span><span class="brand-name">富邦星世代實習</span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="開啟導覽">☰</button><div class="nav-links" id="mainNav"><a href="#program">金融職涯</a><a href="#skills">AI時代能力</a><a href="#journey">六日旅程</a><a href="#ecosystem">金融生態</a><a href="#academy">人才培育</a><a href="#credentials">證照準備</a><a href="#memories">歷屆回憶</a><a href="#career">職涯發展</a><a href="#event">活動資訊</a></div><a class="nav-cta" href="https://lin.ee/Ouxkwdd" target="_blank" rel="noopener">加入 LINE <span aria-hidden="true">↗</span></a></nav></header>
 <main id="top">
@@ -566,6 +565,8 @@ document.querySelectorAll('.memory-open').forEach(button=>button.addEventListene
 <script id="original-ambient-piano-v9">(()=>{const btn=document.getElementById("ambientToggle");if(!btn||!window.AudioContext&&!window.webkitAudioContext)return;let ctx=null,master=null,timer=null,nextPhrase=0;const AC=window.AudioContext||window.webkitAudioContext;const bars=[[130.81,196,246.94,329.63],[98,146.83,196,293.66],[110,164.81,220,261.63],[87.31,130.81,174.61,261.63]];const melody=[[659.25,783.99,880,783.99],[587.33,783.99,987.77,880],[523.25,659.25,783.99,659.25],[587.33,698.46,783.99,880]];function note(freq,when,dur,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.setPeriodicWave(ctx.createPeriodicWave(new Float32Array([0,1,.29,.13,.055,.022,.01]),new Float32Array(7)));o.frequency.setValueAtTime(freq,when);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(vol,when+.022);g.gain.exponentialRampToValueAtTime(Math.max(.0001,vol*.28),when+.24);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(g);g.connect(master);o.start(when);o.stop(when+dur+.025)}function phrase(start){const barLen=3.2;for(let b=0;b<4;b++){const t=start+b*barLen,ch=bars[b];note(ch[0],t,2.75,.022);note(ch[2],t+.8,2.1,.008);for(let k=0;k<4;k++)note(ch[(k+1)%4],t+.08+k*.78,1.25,.0085);note(melody[b][0],t+.38,1.7,.019);note(melody[b][1],t+1.12,1.55,.016);note(melody[b][2],t+1.92,1.45,.017);note(melody[b][3],t+2.55,1.45,.014)}}function schedule(){const now=ctx.currentTime;if(nextPhrase<now+9){const start=Math.max(nextPhrase,now+.12);phrase(start);nextPhrase=start+12.8}}async function start(){ctx=new AC();master=ctx.createGain();master.gain.value=.34;const filter=ctx.createBiquadFilter();filter.type="lowpass";filter.frequency.value=2350;master.connect(filter);filter.connect(ctx.destination);await ctx.resume();nextPhrase=ctx.currentTime+.12;schedule();timer=setInterval(schedule,1800);btn.setAttribute("aria-pressed","true");btn.querySelector(".music-label").textContent="關閉鋼琴音樂";btn.setAttribute("aria-label","關閉輕快原創鋼琴氛圍音樂")}function stop(){clearInterval(timer);timer=null;if(ctx){master.gain.setTargetAtTime(.0001,ctx.currentTime,.16);const old=ctx;ctx=null;setTimeout(()=>old.close().catch(()=>{}),800)}btn.setAttribute("aria-pressed","false");btn.querySelector(".music-label").textContent="播放輕快鋼琴";btn.setAttribute("aria-label","播放輕快原創鋼琴氛圍音樂")}btn.addEventListener("click",()=>{if(ctx)stop();else start().catch(()=>{btn.querySelector(".music-label").textContent="瀏覽器不支援音訊"})})})();</script>
 </body>
 </html>
+
+
 
 
 
